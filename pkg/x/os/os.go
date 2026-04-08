@@ -3,7 +3,6 @@ package os
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"sync"
 	"sync/atomic"
 
@@ -22,9 +21,9 @@ var (
 // initTempDir initializes the process-specific temp directory
 func initTempDir() (string, error) {
 	pid := os.Getpid()
-	tempDir := filepath.Join(os.TempDir(), fmt.Sprintf("trivy-%d", pid))
+        tempDir, err := os.MkdirTemp("", fmt.Sprintf("trivy-%d-", pid))
 
-	if err := os.MkdirAll(tempDir, 0o755); err != nil {
+	if err != nil {
 		return "", xerrors.Errorf("failed to create temp dir: %w", err)
 	}
 
